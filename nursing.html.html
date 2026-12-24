@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTVI | ئەنجامی پێش تاقیکردنەوەی کۆتایی — Nursing Department</title>
+  <style>
+    :root {
+      --bg: #060b16;
+      --bg-input: #0f172a;
+      --card: rgba(15, 23, 42, 0.88);
+      --card-inner: rgba(30, 41, 59, 0.55);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --pass-bg: rgba(16, 185, 129, 0.14);
+      --pass-text: #34d399;
+      --pass-border: rgba(16, 185, 129, 0.36);
+      --fail-bg: rgba(244, 63, 94, 0.14);
+      --fail-text: #fb7185;
+      --fail-border: rgba(244, 63, 94, 0.36);
+      --pending-bg: rgba(245, 158, 11, 0.14);
+      --pending-text: #fbbf24;
+      --pending-border: rgba(245, 158, 11, 0.36);
+      --radius: 16px;
+      --shadow: 0 22px 50px rgba(0, 0, 0, 0.48);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 92%, rgba(20, 184, 166, 0.12), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 24px 14px 48px;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .dept-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 4px 13px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      direction: ltr;
+    }
+
+    .header h1 {
+      font-size: clamp(1.2rem, 3vw, 1.65rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .header-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Search Card */
+    .search-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .search-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .input-group {
+      flex: 1 1 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      direction: ltr;
+      text-align: right;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input::placeholder {
+      color: #64748b;
+      direction: rtl;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .search-btn {
+      align-self: flex-end;
+      min-height: 46px;
+      padding: 11px 24px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .search-btn:hover {
+      opacity: 0.93;
+    }
+
+    .search-btn:active {
+      transform: scale(0.98);
+    }
+
+    .search-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .helper-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Alert & Notice */
+    .alert {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-error {
+      background: var(--fail-bg);
+      color: var(--fail-text);
+      border: 1px solid var(--fail-border);
+    }
+
+    .final-notice {
+      display: none;
+      margin-bottom: 18px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      background: var(--pending-bg);
+      color: var(--pending-text);
+      border: 1px solid var(--pending-border);
+    }
+
+    .final-notice.show {
+      display: block;
+    }
+
+    .final-notice.is-pass-note {
+      background: var(--pass-bg);
+      color: var(--pass-text);
+      border-color: var(--pass-border);
+    }
+
+    /* Result Card */
+    .result-card {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    .result-card.show {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .student-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .student-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .meta-pill {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .meta-pill strong {
+      color: var(--text);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .status-badge {
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-passed {
+      background: var(--pass-bg);
+      color: var(--pass-text);
+      border: 1px solid var(--pass-border);
+    }
+
+    .status-failed {
+      background: var(--fail-bg);
+      color: var(--fail-text);
+      border: 1px solid var(--fail-border);
+    }
+
+    .status-pending {
+      background: var(--pending-bg);
+      color: var(--pending-text);
+      border: 1px solid var(--pending-border);
+    }
+
+    /* Summary Highlights */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .highlight-box {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .highlight-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .highlight-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .highlight-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Breakdown Grid */
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .section-box {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-max {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .score-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .score-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .score-name {
+      color: #cbd5e1;
+    }
+
+    .score-name small {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .score-val {
+      font-weight: 700;
+      font-size: 0.98rem;
+      direction: ltr;
+      white-space: nowrap;
+    }
+
+    .score-val .max {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.82rem;
+    }
+
+    .score-val.is-missing {
+      color: var(--muted);
+    }
+
+    .score-subtotal {
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-weight: 800;
+    }
+
+    .score-subtotal .score-name {
+      color: var(--text);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 540px) {
+      .search-btn {
+        width: 100%;
+      }
+      .student-header {
+        flex-direction: column;
+      }
+      .header, .search-card, .result-card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="dept-pill">BTVI • Nursing Department • Pre-Final (2026–2027)</div>
+      <h1>نمرەی پێش تاقیکردنەوەی کۆتایی — زمانی ئینگلیزی</h1>
+      <p class="header-sub">بەشی پەرستاری (Nursing) • مامۆستای وانە: Maddhar Ali • کۆرسۆرک لە ٦٠ نمرە (نمرەی دەرچوون لە ١٠٠: ٥٠)</p>
+    </header>
+
+    <section class="search-card" aria-label="گەڕان بەدوای نمرەدا">
+      <form id="lookupForm" class="search-form" novalidate>
+        <div class="input-group">
+          <label for="studentIdInput" class="input-label">کۆدی قوتابی (Student ID)</label>
+          <input
+            id="studentIdInput"
+            class="search-input"
+            type="text"
+            inputmode="numeric"
+            placeholder="کۆدی قوتابی بنووسە (بۆ نموونە: 202510256)"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <button id="searchBtn" class="search-btn" type="submit">پیشاندانی ئەنجام</button>
+      </form>
+
+      <div class="helper-bar">
+        <span>کۆدەکە بە دروستی بنووسە و دوگمەی گەڕان یان Enter دابگرە.</span>
+        <span id="sourceInfo">دۆخی داتا: ناوخۆیی — Pre-Final (35 قوتابی)</span>
+      </div>
+
+      <div id="alertBox" class="alert alert-error" role="alert"></div>
+    </section>
+
+    <section id="resultCard" class="result-card" aria-live="polite">
+      <div class="student-header">
+        <div>
+          <h2 id="resName" class="student-name">-</h2>
+          <div class="meta-row">
+            <span class="meta-pill">زنجیرە (No): <strong id="resNo">-</strong></span>
+            <span class="meta-pill">کۆدی قوتابی (ID): <strong id="resId">-</strong></span>
+          </div>
+        </div>
+        <span id="resStatus" class="status-badge">-</span>
+      </div>
+
+      <div id="finalNotice" class="final-notice"></div>
+
+      <div class="highlights">
+        <div class="highlight-box">
+          <span id="resTotalLabel" class="highlight-label">کۆی نمرەی کۆرسۆرک (Pre-Final)</span>
+          <span id="resTotal" class="highlight-value">-</span>
+          <span id="resTotalSub" class="highlight-sub">لە ٦٠ نمرە (پێش تاقیکردنەوەی کۆتایی)</span>
+        </div>
+        <div class="highlight-box">
+          <span class="highlight-label">ڕیزبەندی پۆل (Class Rank)</span>
+          <span id="resRank" class="highlight-value">-</span>
+          <span id="resRankSub" class="highlight-sub">لە پۆلی Nursing</span>
+        </div>
+      </div>
+
+      <div class="sections-grid">
+        <!-- Coursework (Max 60) -->
+        <div class="section-box">
+          <div class="section-title">
+            <span>کۆرسۆرک (Coursework)</span>
+            <span class="section-max">لە ٦٠</span>
+          </div>
+          <div class="score-list">
+            <div class="score-row">
+              <span class="score-name">ئامادەبوون <small>Attendance</small></span>
+              <span class="score-val"><span id="resAttendance">-</span> <span class="max">/ 7</span></span>
+            </div>
+            <div class="score-row">
+              <span class="score-name">بەشداریکردن <small>Participation</small></span>
+              <span class="score-val"><span id="resParticipation">-</span> <span class="max">/ 8</span></span>
+            </div>
+            <div class="score-row">
+              <span class="score-name">پێشکەشکردن <small>Presentation</small></span>
+              <span class="score-val"><span id="resPresentation">-</span> <span class="max">/ 10</span></span>
+            </div>
+            <div class="score-row">
+              <span class="score-name">دروستکردنی پۆستەر <small>Poster Making</small></span>
+              <span class="score-val"><span id="resPoster">-</span> <span class="max">/ 15</span></span>
+            </div>
+            <div class="score-row">
+              <span class="score-name">تاقیکردنەوەی نیوەی کۆرس <small>Midterm</small></span>
+              <span class="score-val"><span id="resMidterm">-</span> <span class="max">/ 20</span></span>
+            </div>
+            <div class="score-row score-subtotal">
+              <span class="score-name">کۆی کۆرسۆرک <small>Coursework Subtotal</small></span>
+              <span class="score-val"><span id="resCourseworkSubtotal">-</span> <span class="max">/ 60</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Final Exam (Max 40) -->
+        <div class="section-box">
+          <div class="section-title">
+            <span>تاقیکردنەوەی کۆتایی (Final Exam)</span>
+            <span class="section-max">لە ٤٠</span>
+          </div>
+          <div class="score-list">
+            <div class="score-row">
+              <span class="score-name">تاقیکردنەوەی قسەکردن <small>Speaking</small></span>
+              <span class="score-val"><span id="resSpeaking">-</span> <span class="max">/ 15</span></span>
+            </div>
+            <div class="score-row">
+              <span class="score-name">تاقیکردنەوەی تیۆری <small>Theory Test</small></span>
+              <span class="score-val"><span id="resTheory">-</span> <span class="max">/ 25</span></span>
+            </div>
+            <div class="score-row score-subtotal">
+              <span class="score-name">کۆی تاقیکردنەوەی کۆتایی <small>Final Exam Subtotal</small></span>
+              <span class="score-val"><span id="resFinalSubtotal">-</span> <span class="max">/ 40</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      BTVI • In-Sessional English Master Gradebook — Nursing Department (Pre-Final)
+    </footer>
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. DATA SOURCE CONFIGURATION (TOGGLE BETWEEN EMBEDDED / GOOGLE SHEETS / JSON)
+     * =========================================================================
+     * mode options:
+     *   - "embedded"          : Uses the 35-student Nursing JSON dataset below (100% free/offline).
+     *   - "google_sheets_csv" : Fetches a free published Google Sheets CSV URL.
+     *                           In Google Sheets: File -> Share -> Publish to web -> CSV.
+     *   - "json_url"          : Fetches a static JSON file URL.
+     */
+    const DATA_CONFIG = {
+      mode: "embedded", // "embedded" | "google_sheets_csv" | "json_url"
+      googleSheetCsvUrl: "",
+      jsonUrl: "",
+      passMark: 50
+    };
+
+    /**
+     * =========================================================================
+     * 2. PRIVACY / PER-STUDENT PIN ACCESS CODE (OPTIONAL)
+     * =========================================================================
+     * How to require a per-student PIN so students cannot look up classmates' grades:
+     *   1. Add `pin: "1234"` to each student object below (or a PIN column in Google Sheets).
+     *   2. Add `<input id="pinInput" type="password" placeholder="PIN">` inside #lookupForm.
+     *   3. In handleLookup(), match BOTH ID and PIN:
+     *        const pin = normalizeDigits(pinInput.value).trim();
+     *        const found = students.find(s => s.id === query && String(s.pin).trim() === pin);
+     * Note: Static browser apps expose embedded data in View Source; for server-side
+     * privacy at $0 cost, deploy a small lookup endpoint on Cloudflare Workers or Apps Script.
+     */
+
+    /**
+     * =========================================================================
+     * 3. EMBEDDED DATASET: NURSING DEPARTMENT — PRE-FINAL (35 STUDENTS)
+     * =========================================================================
+     * Blank cells are stored as `null` and rendered cleanly as "-".
+     */
+    const EMBEDDED_STUDENTS = [
+      { no: 1,  id: "202510256", name: "Ale Awat Mohammed",         attendance: 7,    participation: 6,    presentation: 6,    posterMaking: 13,   midterm: 15,   speaking: null, theoryTest: null },
+      { no: 2,  id: "202510286", name: "Ali Omer Ali",              attendance: null, participation: null, presentation: null, posterMaking: null, midterm: null, speaking: null, theoryTest: null },
+      { no: 3,  id: "202510257", name: "Ana Aram Anwar",            attendance: 5,    participation: 6,    presentation: 8,    posterMaking: 14,   midterm: 18,   speaking: null, theoryTest: null },
+      { no: 4,  id: "202510252", name: "Arazw Khdr Hama",           attendance: 7,    participation: 6,    presentation: 6,    posterMaking: 12,   midterm: 12,   speaking: null, theoryTest: null },
+      { no: 5,  id: "20251022",  name: "Aryan Aram Qadr",           attendance: 6,    participation: 4,    presentation: 6,    posterMaking: 5,    midterm: 12,   speaking: null, theoryTest: null },
+      { no: 6,  id: "20251027",  name: "Asos Saifaldin Abdlrahman", attendance: 7,    participation: 6,    presentation: 7,    posterMaking: 13,   midterm: 17,   speaking: null, theoryTest: null },
+      { no: 7,  id: "202510291", name: "Awin Bestun Salar",         attendance: 7,    participation: 5,    presentation: 6,    posterMaking: 12,   midterm: 12,   speaking: null, theoryTest: null },
+      { no: 8,  id: "202510298", name: "Awin Mohammed Rasul",       attendance: 7,    participation: 6,    presentation: 6,    posterMaking: 12,   midterm: 13,   speaking: null, theoryTest: null },
+      { no: 9,  id: "202510220", name: "Bakhan Juma Nury",          attendance: 7,    participation: 8,    presentation: 6,    posterMaking: 13,   midterm: 11,   speaking: null, theoryTest: null },
+      { no: 10, id: "20251024",  name: "Banw Jaza Ridha",           attendance: 7,    participation: 8,    presentation: 8,    posterMaking: 14,   midterm: 19,   speaking: null, theoryTest: null },
+      { no: 11, id: "202510263", name: "Banw Shamal Hassan",        attendance: 6,    participation: 6,    presentation: 6,    posterMaking: 12,   midterm: 9,    speaking: null, theoryTest: null },
+      { no: 12, id: "202510289", name: "Blnd Alan Mohammed",        attendance: 5,    participation: 4,    presentation: 2,    posterMaking: 5,    midterm: 15,   speaking: null, theoryTest: null },
+      { no: 13, id: "202510227", name: "Chenar Luqman Hakim",       attendance: 6,    participation: 5,    presentation: 2,    posterMaking: 5,    midterm: 14,   speaking: null, theoryTest: null },
+      { no: 14, id: "202510210", name: "Chya Rashid Mohammed",      attendance: 6,    participation: 7,    presentation: 7,    posterMaking: 13,   midterm: 18,   speaking: null, theoryTest: null },
+      { no: 15, id: "202510262", name: "Danya Dhan Faraj",          attendance: 7,    participation: 7,    presentation: 6,    posterMaking: 12,   midterm: 12,   speaking: null, theoryTest: null },
+      { no: 16, id: "202510246", name: "Darya Omer Hassen",         attendance: 5,    participation: 7,    presentation: 7,    posterMaking: 13,   midterm: 17,   speaking: null, theoryTest: null },
+      { no: 17, id: "202510278", name: "Dastan Karim Abdalrahman",  attendance: 7,    participation: 7,    presentation: 6,    posterMaking: 11,   midterm: 10,   speaking: null, theoryTest: null },
+      { no: 18, id: "202510265", name: "Derin Mahmood Ahmed",       attendance: 7,    participation: 7,    presentation: 6,    posterMaking: 10,   midterm: 11,   speaking: null, theoryTest: null },
+      { no: 19, id: "202510297", name: "Dina Jamal Ali",            attendance: 6,    participation: 7,    presentation: 6,    posterMaking: 11,   midterm: 10,   speaking: null, theoryTest: null },
+      { no: 20, id: "202510234", name: "Dya Dana Ali",              attendance: 7,    participation: 7,    presentation: 6,    posterMaking: 11,   midterm: 12,   speaking: null, theoryTest: null },
+      { no: 21, id: "202510273", name: "Gashbin Jalal Mustafa",     attendance: 6,    participation: 8,    presentation: 8,    posterMaking: 14,   midterm: 17,   speaking: null, theoryTest: null },
+      { no: 22, id: "202510281", name: "Gashbin Wahid Hussien",     attendance: 6,    participation: 7,    presentation: 6,    posterMaking: 11,   midterm: 11,   speaking: null, theoryTest: null },
+      { no: 23, id: "202510221", name: "Gulan Khasraw Ghafur",      attendance: 6,    participation: 7,    presentation: 7,    posterMaking: 13,   midterm: 13,   speaking: null, theoryTest: null },
+      { no: 24, id: "202510284", name: "Hanar Bakr Minw",           attendance: 7,    participation: 5,    presentation: 6,    posterMaking: 5,    midterm: 10,   speaking: null, theoryTest: null },
+      { no: 25, id: "202510267", name: "Hawnaz Kadrian Khalid",     attendance: 7,    participation: 7,    presentation: 5,    posterMaking: 10,   midterm: 14,   speaking: null, theoryTest: null },
+      { no: 26, id: "202510219", name: "Hazha Halo Ramadhan",       attendance: 6,    participation: 5,    presentation: 6,    posterMaking: 12,   midterm: 10,   speaking: null, theoryTest: null },
+      { no: 27, id: "202410263", name: "Hlnd Farman Khalid",        attendance: 6,    participation: 7,    presentation: null, posterMaking: 5,    midterm: 11,   speaking: null, theoryTest: null },
+      { no: 28, id: "202510215", name: "Raz Zana Anwar",            attendance: 5,    participation: 5,    presentation: 7,    posterMaking: 12,   midterm: 13,   speaking: null, theoryTest: null },
+      { no: 29, id: "202510295", name: "Rozha Slah Rasul",          attendance: 7,    participation: 7,    presentation: 7,    posterMaking: 12,   midterm: 14,   speaking: null, theoryTest: null },
+      { no: 30, id: "202410260", name: "Rozhyan Omar Mohammed",     attendance: 6,    participation: 7,    presentation: 7,    posterMaking: 12,   midterm: 12,   speaking: null, theoryTest: null },
+      { no: 31, id: "20251021",  name: "Shayda Mahmood Ali",        attendance: 7,    participation: 7,    presentation: 5,    posterMaking: 11,   midterm: 10,   speaking: null, theoryTest: null },
+      { no: 32, id: "202510276", name: "Tre Abubakr Othman",        attendance: 6,    participation: 7,    presentation: 5,    posterMaking: 13,   midterm: 14,   speaking: null, theoryTest: null },
+      { no: 33, id: "202510241", name: "Yara Dana Ali",             attendance: 7,    participation: 8,    presentation: 7,    posterMaking: 14,   midterm: 19,   speaking: null, theoryTest: null },
+      { no: 34, id: "202510255", name: "Zhala Yassin Rahman",       attendance: 7,    participation: 6,    presentation: 5,    posterMaking: 10,   midterm: 6,    speaking: null, theoryTest: null },
+      { no: 35, id: "202510218", name: "Zhwan Aram Hassan",         attendance: 7,    participation: 7,    presentation: 6,    posterMaking: 12,   midterm: 10,   speaking: null, theoryTest: null }
+    ];
+
+    // =========================================================================
+    // 4. CORE LOGIC & HELPERS
+    // =========================================================================
+    const SCORE_KEYS = [
+      "attendance",
+      "participation",
+      "presentation",
+      "posterMaking",
+      "midterm",
+      "speaking",
+      "theoryTest"
+    ];
+
+    let cachedStudents = null;
+
+    function normalizeDigits(str) {
+      const arabicIndic = "٠١٢٣٤٥٦٧٨٩";
+      const easternArabic = "۰۱۲۳۴۵۶۷۸۹";
+      return String(str || "")
+        .replace(/[٠-٩]/g, (d) => String(arabicIndic.indexOf(d)))
+        .replace(/[۰-۹]/g, (d) => String(easternArabic.indexOf(d)));
+    }
+
+    function parseScore(val) {
+      if (val === null || val === undefined) return null;
+      const trimmed = String(val).trim();
+      if (trimmed === "" || trimmed === "-") return null;
+      const num = Number(trimmed);
+      return Number.isFinite(num) ? num : null;
+    }
+
+    function formatScore(val) {
+      if (val === null || val === undefined || !Number.isFinite(val)) return "-";
+      return Number.isInteger(val) ? String(val) : String(Number(val.toFixed(2)));
+    }
+
+    function enrichStudents(rawList) {
+      const normalized = rawList.map((item) => {
+        const attendance = parseScore(item.attendance);
+        const participation = parseScore(item.participation);
+        const presentation = parseScore(item.presentation);
+        const posterMaking = parseScore(item.posterMaking);
+        const midterm = parseScore(item.midterm);
+        const speaking = parseScore(item.speaking);
+        const theoryTest = parseScore(item.theoryTest);
+
+        const scores = {
+          attendance,
+          participation,
+          presentation,
+          posterMaking,
+          midterm,
+          speaking,
+          theoryTest
+        };
+
+        const hasCoursework = [attendance, participation, presentation, posterMaking, midterm].some((v) => v !== null);
+        const hasFinal = speaking !== null || theoryTest !== null;
+        const hasAnyScore = SCORE_KEYS.some((k) => scores[k] !== null);
+
+        const courseworkSubtotal = hasCoursework
+          ? (attendance ?? 0) + (participation ?? 0) + (presentation ?? 0) + (posterMaking ?? 0) + (midterm ?? 0)
+          : null;
+
+        const finalSubtotal = hasFinal
+          ? (speaking ?? 0) + (theoryTest ?? 0)
+          : null;
+
+        const total = hasAnyScore
+          ? (courseworkSubtotal ?? 0) + (finalSubtotal ?? 0)
+          : null;
+
+        let status = "Pending";
+        if (hasAnyScore) {
+          if (hasFinal) {
+            status = total >= DATA_CONFIG.passMark ? "Passed" : "Failed";
+          } else {
+            status = total >= DATA_CONFIG.passMark ? "PassedEarly" : "PendingFinal";
+          }
+        }
+
+        return {
+          no: item.no ?? "-",
+          id: String(item.id ?? "").trim(),
+          name: String(item.name ?? "-").trim() || "-",
+          ...scores,
+          hasFinal,
+          courseworkSubtotal,
+          finalSubtotal,
+          total,
+          status,
+          rank: null
+        };
+      });
+
+      const gradedTotals = normalized
+        .filter((s) => s.total !== null)
+        .map((s) => s.total)
+        .sort((a, b) => b - a);
+
+      const gradedCount = gradedTotals.length;
+
+      return normalized.map((s) => {
+        if (s.total === null) {
+          return { ...s, rank: null, gradedCount };
+        }
+        const rank = gradedTotals.indexOf(s.total) + 1;
+        return { ...s, rank, gradedCount };
+      });
+    }
+
+    function parseCsvRows(csvText) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < csvText.length; i++) {
+        const ch = csvText[i];
+        const next = csvText[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(field.trim());
+            field = "";
+          } else if (ch === "\r" || ch === "\n") {
+            if (ch === "\r" && next === "\n") i++;
+            row.push(field.trim());
+            if (row.some((cell) => cell !== "")) rows.push(row);
+            row = [];
+            field = "";
+          } else {
+            field += ch;
+          }
+        }
+      }
+
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        if (row.some((cell) => cell !== "")) rows.push(row);
+      }
+
+      return rows;
+    }
+
+    function mapCsvToStudents(csvText) {
+      const rows = parseCsvRows(csvText);
+      const headerIdx = rows.findIndex((r) =>
+        r.some((c) => /student\s*id|^id$/i.test(c))
+      );
+      if (headerIdx === -1) {
+        throw new Error("ستوونی Student ID لە فایلە CSVـەکەدا نەدۆزرایەوە.");
+      }
+
+      const headers = rows[headerIdx].map((h) => h.toLowerCase().replace(/\s+/g, " ").trim());
+      const findCol = (regex) => headers.findIndex((h) => regex.test(h));
+
+      const colNo = findCol(/^no\.?$/i);
+      const colId = findCol(/student\s*id|^id$/i);
+      const colName = findCol(/student\s*name|^name$/i);
+      const colAtt = findCol(/attendance/i);
+      const colPart = findCol(/participation/i);
+      const colPres = findCol(/presentation/i);
+      const colPost = findCol(/poster/i);
+      const colMid = findCol(/midterm/i);
+      const colSpk = findCol(/speaking/i);
+      const colThy = findCol(/theory/i);
+
+      const students = [];
+      for (let i = headerIdx + 1; i < rows.length; i++) {
+        const r = rows[i];
+        const id = colId >= 0 ? (r[colId] || "").trim() : "";
+        const name = colName >= 0 ? (r[colName] || "").trim() : "";
+        if (!id || !name || /class average|highest score|lowest score/i.test(r[0] || "")) {
+          continue;
+        }
+        students.push({
+          no: colNo >= 0 ? r[colNo] : students.length + 1,
+          id,
+          name,
+          attendance: colAtt >= 0 ? r[colAtt] : null,
+          participation: colPart >= 0 ? r[colPart] : null,
+          presentation: colPres >= 0 ? r[colPres] : null,
+          posterMaking: colPost >= 0 ? r[colPost] : null,
+          midterm: colMid >= 0 ? r[colMid] : null,
+          speaking: colSpk >= 0 ? r[colSpk] : null,
+          theoryTest: colThy >= 0 ? r[colThy] : null
+        });
+      }
+      return students;
+    }
+
+    async function loadStudents() {
+      if (cachedStudents) return cachedStudents;
+
+      const sourceInfo = document.getElementById("sourceInfo");
+
+      if (DATA_CONFIG.mode === "google_sheets_csv" && DATA_CONFIG.googleSheetCsvUrl) {
+        const res = await fetch(DATA_CONFIG.googleSheetCsvUrl);
+        if (!res.ok) throw new Error("هێنانی داتا لە Google Sheets سەرکەوتوو نەبوو.");
+        const text = await res.text();
+        cachedStudents = enrichStudents(mapCsvToStudents(text));
+        sourceInfo.textContent = `دۆخی داتا: Google Sheets (${cachedStudents.length} قوتابی)`;
+        return cachedStudents;
+      }
+
+      if (DATA_CONFIG.mode === "json_url" && DATA_CONFIG.jsonUrl) {
+        const res = await fetch(DATA_CONFIG.jsonUrl);
+        if (!res.ok) throw new Error("هێنانی فایلی JSON سەرکەوتوو نەبوو.");
+        const json = await res.json();
+        cachedStudents = enrichStudents(Array.isArray(json) ? json : []);
+        sourceInfo.textContent = `دۆخی داتا: JSON دەرەکی (${cachedStudents.length} قوتابی)`;
+        return cachedStudents;
+      }
+
+      cachedStudents = enrichStudents(EMBEDDED_STUDENTS);
+      sourceInfo.textContent = `دۆخی داتا: ناوخۆیی — Pre-Final (${cachedStudents.length} قوتابی)`;
+      return cachedStudents;
+    }
+
+    // =========================================================================
+    // 5. DOM RENDERING & EVENT HANDLERS
+    // =========================================================================
+    const lookupForm = document.getElementById("lookupForm");
+    const studentIdInput = document.getElementById("studentIdInput");
+    const searchBtn = document.getElementById("searchBtn");
+    const alertBox = document.getElementById("alertBox");
+    const resultCard = document.getElementById("resultCard");
+    const finalNoticeEl = document.getElementById("finalNotice");
+
+    function showError(msg) {
+      alertBox.textContent = msg;
+      alertBox.classList.add("show");
+      resultCard.classList.remove("show");
+    }
+
+    function clearError() {
+      alertBox.textContent = "";
+      alertBox.classList.remove("show");
+    }
+
+    function setScoreText(elementId, value) {
+      const el = document.getElementById(elementId);
+      const formatted = formatScore(value);
+      el.textContent = formatted;
+      if (el.parentElement) {
+        el.parentElement.classList.toggle("is-missing", formatted === "-");
+      }
+    }
+
+    function renderStudent(student) {
+      document.getElementById("resName").textContent = student.name;
+      document.getElementById("resNo").textContent = student.no;
+      document.getElementById("resId").textContent = student.id;
+
+      const statusEl = document.getElementById("resStatus");
+      statusEl.className = "status-badge";
+      finalNoticeEl.className = "final-notice";
+      finalNoticeEl.textContent = "";
+
+      if (student.status === "Passed") {
+        statusEl.textContent = "دەرچوو • Passed";
+        statusEl.classList.add("status-passed");
+      } else if (student.status === "PassedEarly") {
+        statusEl.textContent = "دەرچوو (بە کۆرسۆرک) • Passed";
+        statusEl.classList.add("status-passed");
+        finalNoticeEl.textContent =
+          "پیرۆزە! تەنها بە نمرەی کۆرسۆرک گەیشتوویتەتە ٥٠ و سەرووتر، بەڵام تاقیکردنەوەی کۆتایی (Speaking و Theory Test) هێشتا نەکراوە.";
+        finalNoticeEl.classList.add("show", "is-pass-note");
+      } else if (student.status === "Failed") {
+        statusEl.textContent = "دەرنەچوو • Failed";
+        statusEl.classList.add("status-failed");
+      } else if (student.status === "PendingFinal") {
+        statusEl.textContent = "کۆتایی ماوە • Pending Final";
+        statusEl.classList.add("status-pending");
+        const needed = Math.max(0, DATA_CONFIG.passMark - (student.total ?? 0));
+        finalNoticeEl.textContent =
+          `ئەمە ئەنجامی پێش تاقیکردنەوەی کۆتاییە (Pre-Final). لە ٤٠ نمرەی تاقیکردنەوەی کۆتایی (Speaking و Theory Test)، تەنها پێویستت بە ${formatScore(needed)} نمرەی تر هەیە بۆ گەیشتن بە ٥٠ و دەرچوون.`;
+        finalNoticeEl.classList.add("show");
+      } else {
+        statusEl.textContent = "چاوەڕوانکراو • Pending";
+        statusEl.classList.add("status-pending");
+        finalNoticeEl.textContent =
+          "هێشتا هیچ نمرەیەک بۆ ئەم قوتابییە تۆمار نەکراوە.";
+        finalNoticeEl.classList.add("show");
+      }
+
+      if (student.total === null) {
+        document.getElementById("resTotalLabel").textContent = "کۆی گشتی (Total Score)";
+        document.getElementById("resTotal").textContent = "-";
+        document.getElementById("resTotalSub").textContent = "هێشتا نمرە تۆمار نەکراوە";
+      } else if (student.hasFinal) {
+        document.getElementById("resTotalLabel").textContent = "کۆی گشتی (Total Score)";
+        document.getElementById("resTotal").textContent = `${formatScore(student.total)} / 100`;
+        document.getElementById("resTotalSub").textContent = "لە ١٠٠ نمرە (نمرەی دەرچوون: ٥٠)";
+      } else {
+        document.getElementById("resTotalLabel").textContent = "کۆی نمرەی کۆرسۆرک (Pre-Final)";
+        document.getElementById("resTotal").textContent = `${formatScore(student.total)} / 60`;
+        document.getElementById("resTotalSub").textContent = "لە ٦٠ نمرە (بێ تاقیکردنەوەی کۆتایی ٤٠ نمرەیی)";
+      }
+
+      document.getElementById("resRank").textContent =
+        student.rank === null ? "-" : `#${student.rank}`;
+
+      document.getElementById("resRankSub").textContent =
+        student.rank === null
+          ? "هێشتا نمرە تۆمار نەکراوە"
+          : student.hasFinal
+            ? `لە کۆی ${student.gradedCount} قوتابی هەڵسەنگێندراو`
+            : `ڕیزبەندی ئێستا بەپێی کۆرسۆرک (لە ${student.gradedCount} قوتابی)`;
+
+      setScoreText("resAttendance", student.attendance);
+      setScoreText("resParticipation", student.participation);
+      setScoreText("resPresentation", student.presentation);
+      setScoreText("resPoster", student.posterMaking);
+      setScoreText("resMidterm", student.midterm);
+      setScoreText("resCourseworkSubtotal", student.courseworkSubtotal);
+      setScoreText("resSpeaking", student.speaking);
+      setScoreText("resTheory", student.theoryTest);
+      setScoreText("resFinalSubtotal", student.finalSubtotal);
+
+      resultCard.classList.add("show");
+    }
+
+    async function handleLookup(event) {
+      event.preventDefault();
+      clearError();
+
+      const query = normalizeDigits(studentIdInput.value).trim();
+      if (!query) {
+        showError("تکایە سەرەتا کۆدی قوتابی (Student ID) بنووسە.");
+        studentIdInput.focus();
+        return;
+      }
+
+      searchBtn.disabled = true;
+      searchBtn.textContent = "چاوەڕوانبە...";
+
+      try {
+        const students = await loadStudents();
+        const found = students.find((s) => s.id === query);
+
+        if (!found) {
+          showError(`هیچ قوتابییەک بە کۆدی "${query}" لە بەشی Nursing نەدۆزرایەوە.`);
+          return;
+        }
+
+        renderStudent(found);
+      } catch (err) {
+        showError(err.message || "هەڵەیەک ڕوویدا لە کاتی گەڕاندا.");
+      } finally {
+        searchBtn.disabled = false;
+        searchBtn.textContent = "پیشاندانی ئەنجام";
+      }
+    }
+
+    lookupForm.addEventListener("submit", handleLookup);
+  </script>
+</body>
+</html>
